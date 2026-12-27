@@ -14,7 +14,8 @@ export function formatDate(date: string | Date): string {
 }
 
 export function formatNumber(num: number): string {
-  if (num >= 1000000) {
+  // At one decimal place, 999,950 would otherwise display as 1000.0K.
+  if (num >= 999_950) {
     return (num / 1000000).toFixed(1) + 'M';
   }
   if (num >= 1000) {
